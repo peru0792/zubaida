@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f1">
+<title>Zubaida Mariyam — Little Moments, Big Memories</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#443b38;--muted:#887c75;--rose:#d98e91;--cream:#fff8f1;--peach:#f7e5dc;--sage:#dfe8dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{position:fixed;z-index:20;top:0;left:0;width:100%;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;background:#fff8f1d9;backdrop-filter:blur(14px);border-bottom:1px solid #eadbd2}
+.brand{font-family:'Playfair Display',serif;font-size:21px;color:#765b57}.brand span{color:var(--rose)}
+nav{display:flex;gap:27px}nav a{color:#756963;text-decoration:none;font-size:13px;font-weight:600}nav a:hover{color:#c7787d}
+.menu{display:none;border:0;background:none;font-size:24px;color:var(--ink)}
+.hero{min-height:100vh;padding:130px 7% 70px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:6%;overflow:hidden;background:radial-gradient(circle at 80% 25%,#f7e1d8 0,transparent 32%),linear-gradient(135deg,#fffaf4,#f8eee8)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;color:#c17e80;font-size:11px;font-weight:700}.hero h1{font:600 clamp(48px,7vw,86px)/1.02 'Playfair Display',serif;margin:18px 0;color:#574643}.hero h1 em{font-weight:500;color:#c77f83}.hero p{max-width:430px;color:#81736d;line-height:1.9;font-size:15px}.cta{display:inline-block;margin-top:18px;padding:14px 23px;background:#c98286;color:white;border-radius:30px;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 10px 25px #c9828638}
+.hero-frame{position:relative;max-width:600px;width:100%;justify-self:center}.hero-frame:before{content:"";position:absolute;inset:6% -4% -4% 6%;background:#ead7cd;border-radius:48% 48% 28px 28px;transform:rotate(3deg)}.hero-frame img{position:relative;width:100%;height:510px;object-fit:cover;object-position:center;border:12px solid #fff;border-radius:48% 48% 25px 25px;box-shadow:0 25px 65px #735c4b25}
+.floating{position:absolute;right:-24px;bottom:25px;background:#fff;padding:16px 20px;border-radius:18px;box-shadow:0 10px 35px #6c50401c;font:italic 17px 'Playfair Display',serif;color:#9d6d6b}
+section{padding:100px 7%}.section-head{text-align:center;margin:0 auto 42px;max-width:600px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font:600 clamp(34px,4vw,48px) 'Playfair Display',serif;margin:0 0 12px}.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
+.memories{background:#fffdf9}.slider-wrap{max-width:950px;margin:auto;position:relative}.slide{display:none;position:relative;border-radius:25px;overflow:hidden;background:#f2e5dd;box-shadow:0 18px 50px #624c3c18}.slide.active{display:block;animation:fade .65s ease}.slide img,.slide video{display:block;width:100%;height:min(66vw,570px);min-height:300px;object-fit:contain;background:#f4ece5}.slide-caption{position:absolute;bottom:0;left:0;right:0;padding:35px 28px 22px;color:white;background:linear-gradient(transparent,#2b201d9c);font:24px 'Playfair Display',serif}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#ffffffdf;width:46px;height:46px;border-radius:50%;font-size:23px;cursor:pointer;box-shadow:0 5px 20px #0002}.prev{left:17px}.next{right:17px}.dots{display:flex;justify-content:center;gap:9px;margin:20px}.dot{width:8px;height:8px;border:0;border-radius:50%;background:#dfc9bf;cursor:pointer}.dot.active{background:#c98286;width:24px;border-radius:10px}
+.about{background:#f8eee8;display:grid;grid-template-columns:.8fr 1fr;gap:7%;align-items:center}.about-art{font-size:120px;text-align:center;background:#fff9f3;border-radius:48% 48% 28px 28px;padding:65px 20px}.about h2{font:600 43px 'Playfair Display',serif;margin:0 0 15px}.about p{color:#82746d;line-height:1.9}
+.gallery{background:#fffdf9}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{border-radius:18px;overflow:hidden;background:#f5e8e0;aspect-ratio:1/1.1;cursor:pointer;position:relative}.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .5s}.tile:hover img,.tile:hover video{transform:scale(1.06)}.tile .play{position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:42px;text-shadow:0 2px 10px #0008}
+.upload-panel{margin:35px auto 0;padding:25px;border:1.5px dashed #d9b8ad;border-radius:20px;text-align:center;max-width:720px;background:#fff9f4}.upload-panel h3{font:24px 'Playfair Display',serif;margin:0 0 8px}.upload-panel p{font-size:13px;color:var(--muted)}.upload-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.upload-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:25px;border:0;background:#c98286;color:white;font-weight:700;font-size:13px;cursor:pointer}.upload-btn.secondary{background:#e8ddd4;color:#695952}.upload-note{font-size:11px!important;margin-top:13px}
+footer{text-align:center;padding:48px 20px;background:#574744;color:#f9eae2}footer strong{font:25px 'Playfair Display',serif}footer p{font-size:12px;color:#e2cfc7}
+.modal{display:none;position:fixed;inset:0;background:#201916e8;z-index:50;align-items:center;justify-content:center;padding:25px}.modal.show{display:flex}.modal img,.modal video{max-width:95vw;max-height:88vh;border-radius:12px}.close{position:absolute;right:25px;top:20px;border:0;background:#fff;color:#443b38;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes fade{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(max-width:760px){header{padding:14px 5%}nav{display:none;position:absolute;top:60px;right:5%;background:white;padding:18px;border-radius:15px;box-shadow:0 8px 25px #0002;flex-direction:column;gap:16px}nav.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:120px 6% 55px;text-align:center;gap:45px}.hero p{margin:auto}.hero-frame{max-width:460px}.hero-frame img{height:390px}.floating{right:-5px}.about{grid-template-columns:1fr;text-align:center;padding:75px 7%}.about-art{font-size:85px;padding:35px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}section{padding:75px 6%}.slide img,.slide video{height:440px}.arrow{width:39px;height:39px}.prev{left:9px}.next{right:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style></head>
+<body>
+<audio id="backgroundMusic" src="m.mp3" loop preload="auto" autoplay playsinline></audio>
+<header><div class="brand">Zubaida <span>♥</span> Mariyam</div><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="#home">Home</a><a href="#memories">Memories</a><a href="#about">About</a><a href="#gallery">Gallery</a></nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">A little world of wonder</div><h1>Our little<br><em>sunshine.</em></h1><p>Every smile, every tiny moment, every beautiful memory — a little piece of magic that makes our world brighter.</p><a class="cta" href="#memories">Explore Her Memories&nbsp; →</a></div><div class="hero-frame"><img id="heroImage" src="assets/3.jpg" alt="Zubaida Mariyam chibi portrait"><div class="floating">Made with love ♡</div></div></section>
+<section class="memories" id="memories"><div class="section-head reveal"><div class="eyebrow">Little moments, forever</div><h2>Memory Lane</h2><p>A collection of moments we never want to forget.</p></div><div class="slider-wrap reveal"><div class="slide active"><img src="assets/1.png" alt="Zubaida Mariyam illustration"><div class="slide-caption">Sweet little moments ♡</div></div><div class="slide"><img src="assets/2.png" alt="Zubaida Mariyam illustration"><div class="slide-caption">A smile to remember</div></div><div class="slide"><video src="v.mp4" controls playsinline></video><div class="slide-caption">A little video memory</div></div><button class="arrow prev" aria-label="Previous slide" onclick="move(-1)">‹</button><button class="arrow next" aria-label="Next slide" onclick="move(1)">›</button></div><div class="dots" id="dots"></div></section>
+<section class="about" id="about"><div class="about-art reveal">🌷 🧸 ✨</div><div class="reveal"><div class="eyebrow">The sweetest story</div><h2>Meet Zubaida Mariyam</h2><p>A tiny bundle of joy with a world of wonder. This little corner of the internet is made to keep her happiest moments close — today, tomorrow, and for all the years to come.</p><p><em>“The smallest things often take up the most room in our hearts.”</em></p></div></section>
+<section class="gallery" id="gallery"><div class="section-head reveal"><div class="eyebrow">A growing collection</div><h2>Her Happy Gallery</h2><p>Every picture tells a story. Add new photos and videos whenever you like.</p></div><div class="grid" id="galleryGrid"><div class="tile" onclick="openMedia('image','assets/1.png')"><img src="assets/1.png" alt="Memory one"></div><div class="tile" onclick="openMedia('image','2.png')"><img src="assets/2.png" alt="Memory two"></div><div class="tile" onclick="openMedia('video','v.mp4')"><video src="v.mp4" muted playsinline></video><div class="play">▶</div></div></div>
+<div class="upload-panel reveal">
+  <p class="upload-note">New memories are saved in this browser on this device. Keep your original files backed up too.</p>
+</div></section>
+</main>
+
+
+
+
+
+
+
+<script>
+//const CUSTOM_MEMORIES = [
+ //  { src: "assets/3.jpg", caption: "A Beautiful Day" },
+   //{ src: ".png", caption: "Little Sunshine" },
+//];
+(function addCustomMemories(){
+  const grid = document.getElementById('galleryGrid');
+  CUSTOM_MEMORIES.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.caption || 'Zubaida Mariyam memory';
+    tile.appendChild(img);
+    tile.addEventListener('click', () => openMedia('image', item.src));
+    grid.appendChild(tile);
+  });
+})();
+</script>
+<footer><strong>Zubaida Mariyam</strong><p>A little page filled with a lifetime of love. ♡</p></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div>
+<script>
+let current=0;const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+slides.forEach((_,i)=>{let b=document.createElement('button');b.className='dot'+(!i?' active':'');b.onclick=()=>show(i);dots.appendChild(b)});
+function show(n){slides[current].classList.remove('active');dots.children[current].classList.remove('active');current=(n+slides.length)%slides.length;slides[current].classList.add('active');dots.children[current].classList.add('active')}
+function move(n){show(current+n)}setInterval(()=>move(1),5500);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function openMedia(type,src){const box=document.getElementById('modalContent');box.innerHTML=type==='video'?'<video controls autoplay playsinline src="'+src+'"></video>':'<img src="'+src+'" alt="Memory">';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show');document.getElementById('modalContent').innerHTML=''}
+const dbReq=indexedDB.open('ZubaidaMariyamMemories',1);let db;
+dbReq.onupgradeneeded=e=>e.target.result.createObjectStore('media',{keyPath:'id',autoIncrement:true});
+dbReq.onsuccess=e=>{db=e.target.result;loadSaved()};
+function saveFiles(files,type){if(!db){alert('Please wait a moment and try again.');return}Array.from(files).forEach(file=>{if(!file.type.startsWith(type+'/'))return;let tx=db.transaction('media','readwrite');tx.objectStore('media').add({name:file.name,type:file.type,blob:file,created:Date.now()});tx.oncomplete=loadSaved})}
+const photoInput = document.getElementById('photoInput');
+if (photoInput) photoInput.addEventListener('change',e=>{saveFiles(e.target.files,'image');e.target.value=''});
+const videoInput = document.getElementById('videoInput');
+if (videoInput) videoInput.addEventListener('change',e=>{saveFiles(e.target.files,'video');e.target.value=''});
+function loadSaved(){if(!db)return;let grid=document.getElementById('galleryGrid');grid.querySelectorAll('[data-saved]').forEach(n=>n.remove());db.transaction('media').objectStore('media').getAll().onsuccess=e=>e.target.result.forEach(item=>{let url=URL.createObjectURL(item.blob),tile=document.createElement('div');tile.className='tile';tile.dataset.saved='1';if(item.type.startsWith('video')){tile.innerHTML='<video muted playsinline></video><div class="play">▶</div>';tile.querySelector('video').src=url;tile.onclick=()=>openMedia('video',url)}else{tile.innerHTML='<img alt="Added memory">';tile.querySelector('img').src=url;tile.onclick=()=>openMedia('image',url)}grid.appendChild(tile)})}
+
+(function setupBackgroundMusic() {
+  const music = document.getElementById('backgroundMusic');
+  if (!music) return;
+
+  music.volume = 0.35;
+  let started = false;
+  const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+  const cleanup = () => {
+    events.forEach(evt => document.removeEventListener(evt, tryPlay));
+  };
+
+  const tryPlay = () => {
+    if (started) return;
+    music.play().then(() => {
+      started = true;
+      cleanup();
+    }).catch(() => {});
+  };
+
+  // পেজ লোড হওয়ার সাথে সাথে চালানোর চেষ্টা
+  tryPlay();
+  window.addEventListener('load', tryPlay, { once: true });
+
+  // ব্রাউজার অটোপ্লে ব্লক করলে প্রথম ইন্টারঅ্যাকশনেই সাথে সাথে চালু হবে
+  events.forEach(evt => {
+    document.addEventListener(evt, tryPlay, { passive: true });
+  });
+})();
+</script></body></html>
